@@ -1,0 +1,116 @@
+/* Compact, squarer Firefox (made for Firefox 162, the "Nova" design)
+   Tweak the values in section 1. Restart Firefox after each change. */
+
+/* ---------- 1. Settings ---------- */
+:root {
+  --my-radius: 6px;          /* tabs, buttons, address bar. 0px = fully square */
+  --my-page-radius: 4px;     /* corner of the web page */
+  --my-tab-height: 28px;     /* height of each vertical tab */
+  --my-gap: 1px;             /* space above and below each tab */
+  --my-side: 6px;            /* space left and right of the tabs */
+
+  --my-bg: #0a121b;          /* window background */
+  --my-field: #1c2733;       /* address bar */
+  --my-active: #1c2733;      /* selected tab */
+  --my-hover: #131d28;       /* hovered tab */
+  --my-text: #e1e3e6;
+  --my-icon: #b9c4d0;        /* toolbar icons */
+  --my-text-dim: #8c99a8;    /* tabs that are not selected */
+  --my-newtab: #5f6b79;      /* "New Tab" button */
+}
+
+/* ---------- 2. Less round ---------- */
+:root {
+  --border-radius-xsmall: 2px !important;
+  --border-radius-small: 4px !important;
+  --border-radius-medium: var(--my-radius) !important;
+  --border-radius-large: var(--my-radius) !important;
+  --border-radius-xlarge: 8px !important;
+  --button-border-radius: var(--my-radius) !important;
+  --toolbarbutton-border-radius: var(--my-radius) !important;
+  --tab-border-radius: var(--my-radius) !important;
+  --popup-border-radius: 8px !important;
+  --panel-border-radius: 8px !important;
+  --urlbar-border-radius: var(--my-radius) !important;
+  --urlbarview-border-radius: var(--my-radius) !important;
+}
+
+#tabbrowser-tabpanels .browserContainer {
+  --content-area-start-radius: var(--my-page-radius) !important;
+}
+
+/* ---------- 3. Less empty space ---------- */
+:root {
+  --tab-min-height: var(--my-tab-height) !important;
+  --tab-margin-block: var(--my-gap) !important;
+  --urlbar-padding-block: 2px !important;
+  --toolbarbutton-padding-outer: 1px !important;
+}
+
+@media -moz-pref("sidebar.verticalTabs") {
+  :root {
+    --tab-margin-inline-inner: var(--my-side) !important;
+    --tab-label-line-height: 1.4 !important;
+  }
+
+  #tabbrowser-tabs[orient="vertical"] {
+    --tab-padding-block-start: 0px !important;
+    --tab-padding-block-end: 0px !important;
+    grid-gap: 2px !important;
+  }
+}
+
+/* ---------- 4. Pinned tabs: one outlined box ---------- */
+#tabbrowser-tabs[expanded] > #pinned-tabs-container[orient="vertical"]:not(:empty) {
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent) !important;
+  border-radius: var(--my-radius) !important;
+  margin-inline: var(--my-side) !important;
+
+  .tabbrowser-tab:not(:hover) > .tab-stack > .tab-background:not([selected], [multiselected]) {
+    background-color: transparent !important;
+  }
+}
+
+/* ---------- 5. Dark blue colors ----------
+   Used only with the default "System theme". Any other theme
+   from addons.mozilla.org brings its own colors. */
+:root:not([lwtheme], [privatebrowsingmode="temporary"]) {
+  --toolbox-background-color: var(--my-bg) !important;
+  --toolbox-background-color-inactive: var(--my-bg) !important;
+  --toolbox-background-gradient: none !important;
+  --toolbox-text-color: var(--my-text) !important;
+  --toolbox-text-color-inactive: var(--my-text-dim) !important;
+  --toolbar-background-color: var(--my-bg) !important;
+  --toolbar-text-color: var(--my-text) !important;
+  --toolbarbutton-icon-fill: var(--my-icon) !important;
+  --toolbar-field-background-color: var(--my-field) !important;
+  --toolbar-field-text-color: var(--my-text) !important;
+  --toolbar-field-background-color-focus: var(--my-field) !important;
+  --toolbar-field-text-color-focus: var(--my-text) !important;
+  --urlbar-background-color: var(--my-field) !important;
+  --urlbar-background-color-focus: var(--my-field) !important;
+  --urlbarview-background-color: var(--my-field) !important;
+  --tab-background-color: transparent !important;
+  --tab-background-color-hover: var(--my-hover) !important;
+  --tab-background-color-selected: var(--my-active) !important;
+  --tab-text-color: var(--my-text-dim) !important;
+  --tab-text-color-hover: var(--my-text) !important;
+  --tab-text-color-selected: var(--my-text) !important;
+  --chrome-content-separator-color: transparent !important;
+
+  #navigator-toolbox,
+  #sidebar-container {
+    color-scheme: dark !important;
+  }
+
+  #tabs-newtab-button,
+  #vertical-tabs-newtab-button {
+    --toolbarbutton-icon-fill: var(--my-newtab) !important;
+    color: var(--my-newtab) !important;
+  }
+}
+
+#customizationui-widget-panel:has([id^="PanelUI-webext-simple-tab-groups"]) {
+  margin-right: calc(50vw - 400px) !important;
+  margin-top: 12vh !important;
+}

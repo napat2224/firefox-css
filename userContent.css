@@ -1,0 +1,5 @@
+@-moz-document regexp("moz-extension://.*/popup/popup\\.html") {
+    :root { --popup-width: 800px !important; }       /* 800px is the maximum */
+    html { font-size: 20px !important; }             /* text size */
+    #stg-popup .item { min-height: 44px !important; } /* row height */
+}
